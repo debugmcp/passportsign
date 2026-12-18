@@ -1,0 +1,65 @@
+# License policy for dependencies. Read by two things:
+#  - actions/dependency-review-action, on pull requests (.github/workflows/license-scan.yml),
+#    which checks the dependencies a pull request adds or changes;
+#  - scripts/license-scan/baseline.mjs, which checks everything currently in the tree.
+#
+# The allow list is the permissive licenses. Anything else (copyleft such as GPL/LGPL/MPL, no
+# license, an unknown or unreadable one, a use restriction such as "non-commercial") stops a
+# pull request that adds it as a runtime dependency until a person has looked at it.
+#
+# Two jobs read this file (.github/workflows/license-scan.yml):
+# - dependency review (GitHub's action) checks what a pull request adds or changes;
+# - the baseline (scripts/license-scan/baseline.mjs) checks every runtime dependency in the
+#   tree and reports, by a stricter rule: a package needs at least one license observation
+#   (the license string in its own package.json; what GitHub concluded for it), and every
+#   observation there is must be, as a whole string, an entry of allow-licenses. An
+#   expression such as "MIT OR ISC" does not pass by itself.
+#
+# To accept a dependency deliberately, a person adds its package URL under
+# allow-dependencies-licenses with a comment saying why: `pkg:npm/name@1.2.3` for one version,
+# `pkg:npm/name` for every version, `%40` for the `@` of a scope. The baseline holds to the
+# version; the dependency review action matches the name only.
+#
+# Keep each list as one `- item` per line, without quotes: the baseline script reads this
+# file line by line and stops at anything else.
+license-check: true
+# Vulnerabilities are Dependabot's alerts; this file is about licenses.
+vulnerability-check: false
+fail-on-scopes:
+  - runtime
+  - unknown
+comment-summary-in-pr: never
+allow-licenses:
+  - MIT
+  - MIT-0
+  - ISC
+  - BSD-2-Clause
+  - BSD-2-Clause-Views
+  - BSD-3-Clause
+  - Apache-2.0
+  - 0BSD
+  - CC0-1.0
+  - Unlicense
+  - BlueOak-1.0.0
+  - Python-2.0
+  - PSF-2.0
+  - Zlib
+  - Unicode-3.0
+  - Unicode-DFS-2016
+  - CC-BY-3.0
+  - CC-BY-4.0
+# Accepted by name, with the reason.
+allow-dependencies-licenses:
+  # @zkpassport/utils is published without a license field or file (checked: 0.36.0, 0.36.1,
+  # 0.42.0). Its upstream repository, zkpassport/zkpassport-packages, licenses the package
+  # Apache-2.0: packages/zkpassport-utils has a LICENSE file and "license": "Apache-2.0" on its
+  # main branch, and the sibling @zkpassport/sdk is published as Apache-2.0. Remove this entry
+  # when a release that carries the field is in the lockfile.
+  - pkg:npm/%40zkpassport/utils
+  # pako 2.1.0 declares "(MIT AND Zlib)": two licenses, both on the allow list, written as an
+  # expression (the zlib port keeps zlib's license next to the project's MIT).
+  - pkg:npm/pako@2.1.0
+  # qrcode-terminal 0.12.0 has no license string: its package.json carries the old
+  # `licenses: [{ type: "Apache 2.0" }]` field. It ships the Apache-2.0 text, and GitHub
+  # concludes Apache-2.0.
+  - pkg:npm/qrcode-terminal@0.12.0
