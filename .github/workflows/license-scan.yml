@@ -15,6 +15,7 @@ on:
   # scanned as well.
   pull_request:
     branches: [ main ]
+    types: [ opened, synchronize, reopened, edited ]
   push:
     branches: [ main ]
   schedule:
@@ -38,9 +39,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Review the licenses of added and changed dependencies
+        id: review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
         with:
           config-file: './.github/dependency-review-config.yml'
+      - name: Fail on a runtime dependency with no detectable license
+        # The action fails for a license outside the allow list and for one it cannot parse; a
+        # dependency with no license at all it only logs. No license is not a permission.
+        if: always() && steps.review.outputs.invalid-license-changes != ''
+        env:
+          INVALID: ${{ steps.review.outputs.invalid-license-changes }}
+        run: |
+          node -e '
+            const changes = JSON.parse(process.env.INVALID || "{}");
+            const bad = (changes.unlicensed || []).filter((change) => change.scope !== "development");
+            for (const change of bad) console.log(`::error::${change.name}@${change.version} (${change.manifest}) declares no license that could be detected`);
+            process.exit(bad.length ? 1 : 0);
+          '
 
   baseline:
     name: Baseline (licenses of every dependency in the tree)
@@ -78,6 +93,7 @@ jobs:
           --bundled scripts/license-scan/bundled-components.json
           --policy .github/dependency-review-config.yml
           --title "${{ github.repository }} at ${{ github.sha }}"
+          --online false
           --out license-scan/report
       - name: Upload the report
         if: always()
