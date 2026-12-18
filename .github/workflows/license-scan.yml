@@ -11,16 +11,12 @@ name: License scan
 #   what it changes; this shows the whole set, and runs weekly as well.
 
 on:
+  # Every pull request to main, and every push to main: changes that are pushed directly are
+  # scanned as well.
   pull_request:
     branches: [ main ]
-    paths:
-      - '**/package.json'
-      - 'pnpm-lock.yaml'
-      - 'pnpm-workspace.yaml'
-      - 'patches/**'
-      - '.github/dependency-review-config.yml'
-      - '.github/workflows/license-scan.yml'
-      - 'scripts/license-scan/**'
+  push:
+    branches: [ main ]
   schedule:
     # Monday 19:00 UTC.
     - cron: '0 19 * * 1'
