@@ -1,0 +1,23 @@
+{
+  "comment": "Third-party code shipped INSIDE the published artifacts, as opposed to being installed by the user's package manager. Maintained by hand. The license scan prints this table next to the scanned dependencies.",
+  "components": [
+    {
+      "name": "@zkpassport/sdk 0.15.1, with this project's patch (patches/@zkpassport__sdk@0.15.1.patch), and the packages it pulls in",
+      "license": "As listed for those packages in the scan above",
+      "shippedIn": "npm @passportsign/cli (inlined into dist/passportsign.cjs by tsup, noExternal)",
+      "note": "The published package carries this project's LICENSE only; the license texts of the inlined packages are not included."
+    },
+    {
+      "name": "@truestamp/canonify",
+      "license": "As listed in the scan above",
+      "shippedIn": "npm @passportsign/cli (inlined into dist/passportsign.cjs)",
+      "note": "Same as above."
+    },
+    {
+      "name": "The web app's dependencies (@zkpassport/sdk, qrcode, and what they pull in)",
+      "license": "As listed in the scan above",
+      "shippedIn": "The deployed web app's JavaScript bundle (packages/web, built by vite); not an npm package",
+      "note": "A browser bundle inlines its dependencies."
+    }
+  ]
+}
