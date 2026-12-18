@@ -5,10 +5,19 @@
 #
 # The allow list is the permissive licenses. Anything else (copyleft such as GPL/LGPL/MPL, no
 # license, an unknown or unreadable one, a use restriction such as "non-commercial") stops a
-# pull request that adds it as a runtime dependency until a person has looked at it. To accept
-# one deliberately, add its package URL under allow-dependencies-licenses with a comment saying
-# why: `pkg:npm/name@1.2.3` for one version, `pkg:npm/name` for every version, `%40` for the
-# `@` of a scope.
+# pull request that adds it as a runtime dependency until a person has looked at it.
+#
+# Two jobs read this file (.github/workflows/license-scan.yml):
+# - dependency review (GitHub's action) checks what a pull request adds or changes;
+# - the baseline (scripts/license-scan/baseline.mjs) checks every runtime dependency in the
+#   tree, by a stricter rule: the license string in the package's own package.json, and what
+#   GitHub concluded for the package, must each be, as a whole string, an entry of
+#   allow-licenses. An expression such as "MIT OR ISC" does not pass by itself.
+#
+# To accept a dependency deliberately, a person adds its package URL under
+# allow-dependencies-licenses with a comment saying why: `pkg:npm/name@1.2.3` for one version,
+# `pkg:npm/name` for every version, `%40` for the `@` of a scope. The baseline holds to the
+# version; the dependency review action matches the name only.
 #
 # Keep each list as one `- item` per line: the baseline script reads this file line by line.
 license-check: true
@@ -45,3 +54,10 @@ allow-dependencies-licenses:
   # main branch, and the sibling @zkpassport/sdk is published as Apache-2.0. Remove this entry
   # when a release that carries the field is in the lockfile.
   - pkg:npm/%40zkpassport/utils
+  # pako 2.1.0 declares "(MIT AND Zlib)": two licenses, both on the allow list, written as an
+  # expression (the zlib port keeps zlib's license next to the project's MIT).
+  - pkg:npm/pako@2.1.0
+  # qrcode-terminal 0.12.0 has no license string: its package.json carries the old
+  # `licenses: [{ type: "Apache 2.0" }]` field. It ships the Apache-2.0 text, and GitHub
+  # concludes Apache-2.0.
+  - pkg:npm/qrcode-terminal@0.12.0
