@@ -34,3 +34,11 @@ allow-licenses:
   - Unicode-DFS-2016
   - CC-BY-3.0
   - CC-BY-4.0
+# Accepted by name, with the reason.
+allow-dependencies-licenses:
+  # @zkpassport/utils is published without a license field or file (checked: 0.36.0, 0.36.1,
+  # 0.42.0). Its upstream repository, zkpassport/zkpassport-packages, licenses the package
+  # Apache-2.0: packages/zkpassport-utils has a LICENSE file and "license": "Apache-2.0" on its
+  # main branch, and the sibling @zkpassport/sdk is published as Apache-2.0. Remove this entry
+  # when a release that carries the field is in the lockfile.
+  - pkg:npm/%40zkpassport/utils
