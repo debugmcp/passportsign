@@ -9,6 +9,9 @@ name: License scan
 # - baseline: everything currently in the tree, from GitHub's dependency graph (every lockfile
 #   and manifest, every platform) and from the installed pnpm tree. A pull request only shows
 #   what it changes; this shows the whole set, and runs weekly as well.
+#
+# Both jobs report: a red run is a finding for a person to read. This repository has no branch
+# protection, so neither blocks a merge or a push.
 
 on:
   # Every pull request to main, and every push to main: changes that are pushed directly are

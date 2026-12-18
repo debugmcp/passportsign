@@ -10,7 +10,7 @@
 # Two jobs read this file (.github/workflows/license-scan.yml):
 # - dependency review (GitHub's action) checks what a pull request adds or changes;
 # - the baseline (scripts/license-scan/baseline.mjs) checks every runtime dependency in the
-#   tree, by a stricter rule: the license string in the package's own package.json, and what
+#   tree and reports, by a stricter rule: the license string in the package's own package.json, and what
 #   GitHub concluded for the package, must each be, as a whole string, an entry of
 #   allow-licenses. An expression such as "MIT OR ISC" does not pass by itself.
 #
@@ -19,7 +19,8 @@
 # `pkg:npm/name` for every version, `%40` for the `@` of a scope. The baseline holds to the
 # version; the dependency review action matches the name only.
 #
-# Keep each list as one `- item` per line: the baseline script reads this file line by line.
+# Keep each list as one `- item` per line, without quotes: the baseline script reads this
+# file line by line and stops at anything else.
 license-check: true
 # Vulnerabilities are Dependabot's alerts; this file is about licenses.
 vulnerability-check: false
