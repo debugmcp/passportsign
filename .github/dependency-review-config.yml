@@ -8,7 +8,8 @@
 # pull request that adds it as a runtime dependency until a person has looked at it.
 #
 # Two jobs read this file (.github/workflows/license-scan.yml):
-# - dependency review (GitHub's action) checks what a pull request adds or changes;
+# - dependency review (GitHub's action) checks what a pull request adds or changes, and is a
+#   required check on main: a pull request cannot merge while it fails;
 # - the baseline (scripts/license-scan/baseline.mjs) checks every runtime dependency in the
 #   tree and reports, by a stricter rule: a package needs at least one license observation
 #   (the license string in its own package.json; what GitHub concluded for it), and every

@@ -5,17 +5,21 @@ name: License scan
 # - dependency-review: on a pull request, GitHub's dependency review action checks the
 #   dependencies the pull request adds or changes, transitive ones included, against the allow
 #   list in .github/dependency-review-config.yml. A runtime dependency under any other license
-#   fails the check until a person has looked at it.
+#   fails the check until a person has looked at it. A dependency with no detectable license
+#   fails it too. It is a REQUIRED check on main (branch protection, which also holds for
+#   administrators): a pull request cannot merge while it fails, and main takes changes only
+#   through a pull request. This is the check that blocks.
 # - baseline: everything currently in the tree, from GitHub's dependency graph (every lockfile
 #   and manifest, every platform) and from the installed pnpm tree. A pull request only shows
-#   what it changes; this shows the whole set, and runs weekly as well.
-#
-# Both jobs report: a red run is a finding for a person to read. This repository has no branch
-# protection, so neither blocks a merge or a push.
+#   what it changes; this shows the whole set, and runs weekly as well. It is NOT a required
+#   check: it judges a pull request's tree against GitHub's data for the default branch, which
+#   only knows a new version after the merge, so a finding can first appear on main. A red
+#   baseline is a finding for a person to read; it does not block a merge.
 
 on:
-  # Every pull request to main, and every push to main: changes that are pushed directly are
-  # scanned as well.
+  # Every pull request to main, whatever it touches: the dependency review job is a required
+  # check, and a required check has to report on every pull request. And every push to main,
+  # which is a merge: the baseline then sees the tree as merged.
   pull_request:
     branches: [ main ]
     types: [ opened, synchronize, reopened, edited ]
