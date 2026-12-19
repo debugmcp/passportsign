@@ -67,8 +67,9 @@ allow-dependencies-licenses:
   # Build and development tools of the web app, accepted by name on 2026-12-19. Neither is part
   # of anything this repository publishes or deploys. Dependency review counts them as runtime
   # because the lockfile does not tell it which packages are development-only, so without
-  # these entries an update of either would stop at the required check. Every version is
-  # accepted (no `@version`), so that routine updates pass.
+  # these entries an update of either would stop at the required check. The entries carry no
+  # version: dependency review matches by name whatever the version, and without one the
+  # baseline report also shows a later version as accepted.
   #
   # sharp's prebuilt image library: libvips with the libraries it bundles, which carry LGPL
   # (2.0, 2.1, 3.0) and MPL-2.0 parts beside BSD-2-Clause, MIT and Apache-2.0 ones. No GPL.
@@ -88,10 +89,10 @@ allow-dependencies-licenses:
   - pkg:npm/%40img/sharp-win32-arm64
   - pkg:npm/%40img/sharp-win32-ia32
   - pkg:npm/%40img/sharp-win32-x64
-  # lightningcss, a CSS transformer: MPL-2.0. It arrives through vite (a development dependency
-  # of packages/web, and of vitest at the root), a build tool that can use it to transform
-  # CSS; lightningcss's own code is not part of a built site. The main package and one entry
-  # per platform package.
+  # lightningcss, a CSS transformer: MPL-2.0. It arrives through vite, a build tool that can
+  # use it to transform CSS; lightningcss's own code is not part of a built site. vite is a
+  # development dependency of packages/web, and vitest, a development dependency at the
+  # root, depends on vite too. The main package and one entry per platform package.
   - pkg:npm/lightningcss
   - pkg:npm/lightningcss-android-arm64
   - pkg:npm/lightningcss-darwin-arm64
